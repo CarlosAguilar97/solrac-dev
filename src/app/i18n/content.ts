@@ -22,7 +22,7 @@ export interface Job {
 export interface Content {
   meta: { title: string; description: string };
   nav: { project: string; experience: string; skills: string; contact: string; switchTo: string; switchLabel: string };
-  hero: { title: string; lead: string; primary: string; secondary: string; figLabel: string; figEnd: string };
+  hero: { title: string; lead: string; primary: string; secondary: string; figLabel: string; figEnd: string; photoAlt: string; photoCaption: string };
   project: {
     title: string;
     lead: string;
@@ -92,6 +92,8 @@ const es: Content = {
     secondary: 'Perfil en LinkedIn',
     figLabel: 'Notificaciones entregadas en paralelo por CONECTA-T',
     figEnd: '500k usuarios',
+    photoAlt: 'Foto de Carlos Aguilar con terno y corbata',
+    photoCaption: 'Carlos Aguilar, Tacna',
   },
   project: {
     title: 'CONECTA-T, el proyecto que más me enseñó',
@@ -105,10 +107,10 @@ const es: Content = {
     queries: { title: 'Consultas', text: 'Estado y reportes' },
     end: { title: '500k', text: 'Usuarios, envío concurrente' },
     measures: [
-      { value: '−70 %', text: 'Hilos y procesos en el envío masivo' },
-      { value: '+40 %', text: 'Rendimiento tras migrar a Angular 18 y .NET 8' },
-      { value: '+35 %', text: 'Eficiencia de uso con el editor de contenido' },
-      { value: '−25 %', text: 'Ciclos de iteración con prototipos en Figma' },
+      { value: '−70 %', text: 'Hilos y procesos en el envío masivo' },
+      { value: '+40 %', text: 'Rendimiento tras migrar a Angular 18 y .NET 8' },
+      { value: '+35 %', text: 'Eficiencia de uso con el editor de contenido' },
+      { value: '−25 %', text: 'Ciclos de iteración con prototipos en Figma' },
     ],
   },
   experience: {
@@ -125,15 +127,15 @@ const es: Content = {
         bullets: [
           'Diseñé y desarrollé plataformas para gestión de créditos y notificaciones a gran escala, unificando la operación multicanal en CONECTA-T.',
           'Arquitecté microservicios con .NET 8, Angular 18, CQRS y SOLID, integrando sistemas legados.',
-          'Optimicé el procesamiento de alto volumen: 70 % menos hilos y procesos, con entregas concurrentes a más de 500k usuarios.',
-          'Lideré la migración de Angular 10 a 18 y de .NET Framework a .NET 8, con 40 % más de rendimiento global.',
+          'Optimicé el procesamiento de alto volumen: 70 % menos hilos y procesos, con entregas concurrentes a más de 500k usuarios.',
+          'Lideré la migración de Angular 10 a 18 y de .NET Framework a .NET 8, con 40 % más de rendimiento global.',
           'Hago análisis de requerimientos: relevamiento con stakeholders, especificaciones funcionales y validación de entregables.',
           'Implementé CI/CD con Jenkins y Docker, con despliegues en contenedores y ambientes reproducibles.',
           'Integré SonarQube al pipeline para análisis estático y menos deuda técnica.',
           'Desarrollé aplicaciones con Java y Quarkus conectadas a PostgreSQL.',
           'Construí dashboards en tiempo real y reportes para decisiones de negocio.',
-          'Diseñé prototipos en Figma que redujeron los ciclos de iteración un 25 %.',
-          'Desarrollé un editor de contenido dinámico que aumentó la eficiencia de uso un 35 %.',
+          'Diseñé prototipos en Figma que redujeron los ciclos de iteración un 25 %.',
+          'Desarrollé un editor de contenido dinámico que aumentó la eficiencia de uso un 35 %.',
         ],
       },
       {
@@ -142,7 +144,7 @@ const es: Content = {
         where: 'Limache Ale & Asociados',
         bullets: [
           'Desarrollé un sistema interno de gestión documental para registros legales.',
-          'Implementé monitoreo de servidores y controles de seguridad de red, llevando la disponibilidad al 95 %.',
+          'Implementé monitoreo de servidores y controles de seguridad de red, llevando la disponibilidad al 95 %.',
           'Administré bases de datos y configuré el enrutamiento entre subredes.',
           'Capacité al personal en nuevas herramientas y buenas prácticas de ciberseguridad.',
         ],
@@ -169,13 +171,13 @@ const es: Content = {
     },
     count: (n) => (n === 1 ? '1 habilidad' : `${n} habilidades`),
     items: [
-      { name: '.NET 8 y C#', area: 'backend', where: CMAC_ES, evidence: 'Microservicios de CONECTA-T y migración desde .NET Framework, con 40 % más de rendimiento.' },
+      { name: '.NET 8 y C#', area: 'backend', where: CMAC_ES, evidence: 'Microservicios de CONECTA-T y migración desde .NET Framework, con 40 % más de rendimiento.' },
       { name: 'CQRS, SOLID y Clean Architecture', area: 'backend', where: CMAC_ES, evidence: 'Arquitectura de los microservicios de notificaciones y créditos.' },
       { name: 'REST APIs y microservicios', area: 'backend', where: CMAC_ES, evidence: 'Integración de la plataforma nueva con sistemas legados.' },
       { name: 'Java y Quarkus', area: 'backend', where: CMAC_ES, evidence: 'Aplicaciones conectadas a PostgreSQL que ampliaron el backend del equipo.' },
-      { name: 'Angular 18, TypeScript y RxJS', area: 'frontend', where: CMAC_ES, evidence: 'Editor de contenido dinámico (+35 % de eficiencia) y migración desde Angular 10.' },
+      { name: 'Angular 18, TypeScript y RxJS', area: 'frontend', where: CMAC_ES, evidence: 'Editor de contenido dinámico (+35 % de eficiencia) y migración desde Angular 10.' },
       { name: 'Dashboards en tiempo real', area: 'frontend', where: CMAC_ES, evidence: 'Reportes interactivos para decisiones de negocio.' },
-      { name: 'Figma (UI/UX)', area: 'frontend', where: CMAC_ES, evidence: 'Prototipos que redujeron los ciclos de iteración un 25 %.' },
+      { name: 'Figma (UI/UX)', area: 'frontend', where: CMAC_ES, evidence: 'Prototipos que redujeron los ciclos de iteración un 25 %.' },
       { name: 'Bootstrap', area: 'frontend', where: '', evidence: '' },
       { name: 'SQL Server', area: 'data', where: 'CMAC Tacna y Limache Ale & Asociados', evidence: 'Bases de datos de sistemas en producción y su administración.' },
       { name: 'PostgreSQL', area: 'data', where: CMAC_ES, evidence: 'Base de datos de las aplicaciones Java y Quarkus.' },
@@ -186,7 +188,7 @@ const es: Content = {
       { name: 'SonarQube', area: 'devops', where: CMAC_ES, evidence: 'Análisis estático en el pipeline para reducir deuda técnica.' },
       { name: 'Git y TFS', area: 'devops', where: CMAC_ES, evidence: 'Control de versiones del equipo.' },
       { name: 'Vercel y Render', area: 'devops', where: '', evidence: 'Despliegue de aplicaciones web.' },
-      { name: 'Servidores y redes', area: 'devops', where: 'Limache Ale & Asociados, 2022 a 2023', evidence: 'Monitoreo con 95 % de disponibilidad y enrutamiento entre subredes.' },
+      { name: 'Servidores y redes', area: 'devops', where: 'Limache Ale & Asociados, 2022 a 2023', evidence: 'Monitoreo con 95 % de disponibilidad y enrutamiento entre subredes.' },
       { name: 'Análisis de requerimientos', area: 'other', where: CMAC_ES, evidence: 'Relevamiento con stakeholders, especificaciones funcionales y validación de entregables.' },
       { name: 'Python y JavaScript', area: 'other', where: '', evidence: '' },
     ],
@@ -241,6 +243,8 @@ const en: Content = {
     secondary: 'LinkedIn profile',
     figLabel: 'Notifications delivered in parallel by CONECTA-T',
     figEnd: '500k users',
+    photoAlt: 'Photo of Carlos Aguilar in a suit and tie',
+    photoCaption: 'Carlos Aguilar, Tacna',
   },
   project: {
     title: 'CONECTA-T, the project that taught me most',

@@ -56,3 +56,17 @@ describe('App', () => {
     expect(el.querySelector('[data-area="frontend"]')?.getAttribute('aria-pressed')).toBe('true');
   });
 });
+
+describe('App photo', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('shows the portrait with a translated alt text', async () => {
+    const { fixture, el } = await render(['es-PE']);
+    const img = el.querySelector<HTMLImageElement>('.hero .portrait img');
+    expect(img?.getAttribute('src')).toBe('carlos.jpg');
+    expect(img?.alt).toBe(CONTENT.es.hero.photoAlt);
+    el.querySelector<HTMLButtonElement>('#lang-toggle')!.click();
+    await fixture.whenStable();
+    expect(img?.alt).toBe(CONTENT.en.hero.photoAlt);
+  });
+});

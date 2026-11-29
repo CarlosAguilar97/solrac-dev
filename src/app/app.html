@@ -36,12 +36,19 @@
           <a class="btn" [href]="linkedin" target="_blank" rel="noopener noreferrer">{{ c.hero.secondary }}</a>
         </div>
       </div>
-      <figure class="hero-fig">
-        <figcaption class="label">{{ c.hero.figLabel }}</figcaption>
-        <span class="fig-value">500 000</span>
-        <div class="dim" aria-hidden="true"></div>
-        <div class="dim-ends"><span class="num">0</span><span class="num">{{ c.hero.figEnd }}</span></div>
+      <figure class="portrait">
+        <img src="carlos.jpg" [alt]="c.hero.photoAlt" width="800" height="1000" />
+        <figcaption class="label">{{ c.hero.photoCaption }}</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="figure-strip" aria-labelledby="fig-label">
+    <div class="wrap">
+      <span class="label" id="fig-label">{{ c.hero.figLabel }}</span>
+      <span class="fig-value">500 000</span>
+      <div class="dim" aria-hidden="true"></div>
+      <div class="dim-ends"><span class="num">0</span><span class="num">{{ c.hero.figEnd }}</span></div>
     </div>
   </section>
 

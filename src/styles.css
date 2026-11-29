@@ -1,21 +1,21 @@
-/* Hallmark · v2.0.0 · theme: blueprint (dealt 2/3, seed portafolio-personal-full-stack-ac33·1f0ed067·2026-11-29·r0) · blueprint: cyanotype · genre: modern-minimal · shape: drawing set (hero, project sheet, experience register, skills register, education, title block) · signature: 500 000 on a dimension string · deal: scripted */
+/* Hallmark · v2.0.0 · theme: blueprint (dealt 2/3, seed portafolio-personal-full-stack-ac33·1f0ed067·2026-11-29·r0) · blueprint: greenline (the user's favourite colour) · genre: modern-minimal · shape: drawing set (hero, project sheet, experience register, skills register, education, title block) · signature: 500 000 on a dimension string · deal: scripted */
 /* critique: a portfolio read like one sheet of a drawing set; every figure is the CV's own; skills carry where and what for, never a percentage bar */
 /* single-theme by choice: the cyanotype sheet is the identity, colours set explicitly */
 
 /* Layout: one capped sheet, a 12-column grid, keylines instead of cards, grid paper only under the system drawing. */
 :root {
-  --color-paper: oklch(35% 0.105 256);
-  --color-paper-2: oklch(31% 0.10 257);
-  --color-paper-3: oklch(26.5% 0.095 258);
-  --color-ink: oklch(97% 0.012 240);
-  --color-ink-2: oklch(90% 0.025 242);
-  --color-muted: oklch(80% 0.045 244);
-  --color-rule: oklch(93% 0.02 240 / 0.85);
-  --color-rule-2: oklch(93% 0.02 240 / 0.32);
-  --color-grid: oklch(97% 0.01 240 / 0.09);
-  --color-grid-2: oklch(97% 0.01 240 / 0.2);
-  --color-accent-ink: oklch(33% 0.105 256);
-  --color-focus: oklch(97% 0.012 240);
+  --color-paper: oklch(34% 0.068 160);
+  --color-paper-2: oklch(30% 0.062 161);
+  --color-paper-3: oklch(26% 0.056 162);
+  --color-ink: oklch(97% 0.014 150);
+  --color-ink-2: oklch(90% 0.03 152);
+  --color-muted: oklch(81% 0.045 155);
+  --color-rule: oklch(93% 0.025 150 / 0.85);
+  --color-rule-2: oklch(93% 0.025 150 / 0.32);
+  --color-grid: oklch(97% 0.012 150 / 0.09);
+  --color-grid-2: oklch(97% 0.012 150 / 0.2);
+  --color-accent-ink: oklch(30% 0.065 161);
+  --color-focus: oklch(97% 0.014 150);
 
   --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
   --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -101,7 +101,10 @@ a:hover { text-decoration-color: transparent; }
 .hero-text .rule { height: var(--rule-hair); background: var(--color-rule); }
 .hero-text p { font-size: var(--text-lg); color: var(--color-ink-2); }
 .actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
-.hero-fig { grid-column: 8 / span 5; display: grid; gap: var(--space-sm); margin: 0; }
+.portrait { grid-column: 9 / span 4; margin: 0; display: grid; gap: var(--space-sm); }
+.portrait img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: var(--rule-hair) solid var(--color-rule); outline: var(--rule-hair) solid var(--color-rule-2); outline-offset: 5px; }
+.figure-strip { padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.figure-strip .wrap { display: grid; gap: var(--space-sm); }
 .fig-value { font-family: var(--font-display); font-weight: 600; font-size: var(--text-fig); line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dim { position: relative; height: var(--rule-hair); background: var(--color-rule); margin-block: var(--space-sm); transform-origin: left center; }
 .dim::before, .dim::after { content: ""; position: absolute; top: calc(var(--tick) / -2); width: var(--rule-hair); height: var(--tick); background: var(--color-rule); transform: rotate(45deg); }
@@ -109,7 +112,7 @@ a:hover { text-decoration-color: transparent; }
 .dim::after { right: 0; }
 .dim-ends { display: flex; justify-content: space-between; font-size: var(--text-sm); color: var(--color-muted); }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-fig .dim { animation: draw var(--dur-long) var(--ease-out) both; }
+  .figure-strip .dim { animation: draw var(--dur-long) var(--ease-out) both; }
 }
 @keyframes draw { from { transform: scaleX(0.04); } to { transform: scaleX(1); } }
 
@@ -211,7 +214,8 @@ footer { border-top: var(--rule-hair) solid var(--color-rule-2); padding-block: 
 footer .wrap { display: flex; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; font-size: var(--text-sm); color: var(--color-muted); }
 
 @media (max-width: 900px) {
-  .hero-text, .hero-fig, .head h2, .head p { grid-column: 1 / -1; }
+  .hero-text, .head h2, .head p { grid-column: 1 / -1; }
+  .portrait { grid-column: 1 / -1; max-width: 320px; order: -1; }
   .flow { grid-template-columns: minmax(0, 1fr); }
   .wire { width: var(--rule-hair); height: 28px; justify-self: center; }
   .wire::after { right: -4px; top: auto; bottom: 0; border: 4.5px solid transparent; border-top: 7px solid var(--color-rule); border-bottom: 0; }
