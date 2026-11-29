@@ -21,8 +21,8 @@ export interface Job {
 
 export interface Content {
   meta: { title: string; description: string };
-  nav: { project: string; experience: string; skills: string; contact: string; switchTo: string; switchLabel: string };
-  hero: { title: string; lead: string; primary: string; secondary: string; figLabel: string; figEnd: string; photoAlt: string; photoCaption: string };
+  nav: { project: string; experience: string; skills: string; contact: string; switchTo: string; switchLabel: string; skip: string };
+  hero: { title: string; lead: string; primary: string; secondary: string; figLabel: string; figEnd: string; photoAlt: string; photoCaption: string; available: string; cv: string };
   project: {
     title: string;
     lead: string;
@@ -35,7 +35,7 @@ export interface Content {
     end: { title: string; text: string };
     measures: { value: string; text: string }[];
   };
-  experience: { title: string; lead: string; colYears: string; colRole: string; colWork: string; jobs: Job[] };
+  experience: { title: string; lead: string; colYears: string; colRole: string; colWork: string; jobs: Job[]; more: (n: number) => string; less: string };
   skills: {
     title: string;
     lead: string;
@@ -43,6 +43,7 @@ export interface Content {
     areas: Record<Area, string>;
     count: (n: number) => string;
     items: Skill[];
+    alsoTitle: string;
     softTitle: string;
     soft: string[];
     certsTitle: string;
@@ -84,16 +85,19 @@ const es: Content = {
     contact: 'Contacto',
     switchTo: 'EN',
     switchLabel: 'View in English',
+    skip: 'Saltar al contenido',
   },
   hero: {
     title: 'Software .NET y Angular que aguanta escala',
-    lead: 'Full Stack Software Engineer en Tacna, Perú. Busco trabajo remoto.',
+    lead: 'Más de 2 años creando sistemas con .NET 8 y Angular.',
     primary: 'Escríbeme',
     secondary: 'Perfil en LinkedIn',
     figLabel: 'Notificaciones entregadas en paralelo por CONECTA-T',
     figEnd: '500k usuarios',
     photoAlt: 'Foto de Carlos Aguilar con terno y corbata',
     photoCaption: 'Carlos Aguilar, Tacna',
+    available: 'Full Stack Software Engineer en Tacna, Perú. Disponible para trabajo remoto.',
+    cv: 'Descargar CV',
   },
   project: {
     title: 'CONECTA-T, el proyecto que más me enseñó',
@@ -156,6 +160,8 @@ const es: Content = {
         bullets: ['Mantenimiento de hardware, restauración de sistemas operativos y gestión de redes.'],
       },
     ],
+    more: (n) => `Ver los ${n} logros`,
+    less: 'Ver menos',
   },
   skills: {
     title: 'Habilidades',
@@ -192,6 +198,7 @@ const es: Content = {
       { name: 'Análisis de requerimientos', area: 'other', where: CMAC_ES, evidence: 'Relevamiento con stakeholders, especificaciones funcionales y validación de entregables.' },
       { name: 'Python y JavaScript', area: 'other', where: '', evidence: '' },
     ],
+    alsoTitle: 'También uso',
     softTitle: 'Habilidades blandas',
     soft: ['Trabajo en equipo', 'Liderazgo', 'Proactividad', 'Adaptabilidad', 'Resolución de problemas', 'Capacitación de equipos'],
     certsTitle: 'Certificaciones',
@@ -235,16 +242,19 @@ const en: Content = {
     contact: 'Contact',
     switchTo: 'ES',
     switchLabel: 'Ver en español',
+    skip: 'Skip to content',
   },
   hero: {
     title: '.NET and Angular software built to scale',
-    lead: 'Full Stack Software Engineer in Tacna, Peru. Open to remote work.',
+    lead: 'Over 2 years building systems with .NET 8 and Angular.',
     primary: 'Get in touch',
     secondary: 'LinkedIn profile',
     figLabel: 'Notifications delivered in parallel by CONECTA-T',
     figEnd: '500k users',
     photoAlt: 'Photo of Carlos Aguilar in a suit and tie',
     photoCaption: 'Carlos Aguilar, Tacna',
+    available: 'Full Stack Software Engineer in Tacna, Peru. Open to remote work.',
+    cv: 'Download CV (Spanish)',
   },
   project: {
     title: 'CONECTA-T, the project that taught me most',
@@ -307,6 +317,8 @@ const en: Content = {
         bullets: ['Hardware maintenance, operating system restoration and network management.'],
       },
     ],
+    more: (n) => `Show all ${n} achievements`,
+    less: 'Show less',
   },
   skills: {
     title: 'Skills',
@@ -343,6 +355,7 @@ const en: Content = {
       { name: 'Requirements analysis', area: 'other', where: CMAC_EN, evidence: 'Gathering needs with stakeholders, functional specs and validating deliverables.' },
       { name: 'Python and JavaScript', area: 'other', where: '', evidence: '' },
     ],
+    alsoTitle: 'Also',
     softTitle: 'Soft skills',
     soft: ['Teamwork', 'Leadership', 'Proactivity', 'Adaptability', 'Problem solving', 'Training teams'],
     certsTitle: 'Certifications',

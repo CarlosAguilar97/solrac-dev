@@ -1,14 +1,16 @@
 @let c = t();
 
+<a class="skip" href="#contenido">{{ c.nav.skip }}</a>
+
 <header class="nav">
   <div class="wrap">
     <a class="wordmark" href="#inicio">Carlos Aguilar</a>
     <nav [attr.aria-label]="c.nav.project">
       <ul>
-        <li><a href="#conecta-t">{{ c.nav.project }}</a></li>
-        <li><a href="#experiencia">{{ c.nav.experience }}</a></li>
-        <li><a href="#habilidades">{{ c.nav.skills }}</a></li>
-        <li><a href="#contacto">{{ c.nav.contact }}</a></li>
+        <li><a href="#conecta-t" [attr.aria-current]="active() === 'conecta-t' ? 'true' : null">{{ c.nav.project }}</a></li>
+        <li><a href="#experiencia" [attr.aria-current]="active() === 'experiencia' ? 'true' : null">{{ c.nav.experience }}</a></li>
+        <li><a href="#habilidades" [attr.aria-current]="active() === 'habilidades' ? 'true' : null">{{ c.nav.skills }}</a></li>
+        <li><a href="#contacto" [attr.aria-current]="active() === 'contacto' ? 'true' : null">{{ c.nav.contact }}</a></li>
       </ul>
     </nav>
     <button
@@ -24,16 +26,18 @@
   </div>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
   <section class="hero" id="inicio">
     <div class="wrap">
       <div class="hero-text">
+        <p class="available">{{ c.hero.available }}</p>
         <div class="rule" aria-hidden="true"></div>
         <h1>{{ c.hero.title }}</h1>
-        <p>{{ c.hero.lead }}</p>
+        <p class="lead">{{ c.hero.lead }}</p>
         <div class="actions">
           <a class="btn btn--primary" href="#contacto">{{ c.hero.primary }}</a>
-          <a class="btn" [href]="linkedin" target="_blank" rel="noopener noreferrer">{{ c.hero.secondary }}</a>
+          <a class="btn" href="cv-carlos-aguilar.pdf" download="CV-Carlos-Aguilar.pdf">{{ c.hero.cv }}</a>
+          <a class="btn btn--quiet" [href]="linkedin" target="_blank" rel="noopener noreferrer">{{ c.hero.secondary }}</a>
         </div>
       </div>
       <figure class="portrait">
@@ -91,18 +95,31 @@
         <div class="register-head" aria-hidden="true">
           <span>{{ c.experience.colYears }}</span><span>{{ c.experience.colRole }}</span><span>{{ c.experience.colWork }}</span>
         </div>
-        @for (job of c.experience.jobs; track job.years) {
+        @for (job of jobs(); track job.index) {
           <article class="job">
             <span class="years num">{{ job.years }}</span>
             <div class="job-role">
               <h3>{{ job.role }}</h3>
               <p class="where">{{ job.where }}</p>
             </div>
-            <ul class="bullets">
-              @for (b of job.bullets; track b) {
-                <li>{{ b }}</li>
+            <div class="job-work">
+              <ul class="bullets" [id]="'logros-' + job.index">
+                @for (parts of job.bullets; track $index) {
+                  <li>@for (p of parts; track $index) {@if (p.strong) {<strong>{{ p.text }}</strong>} @else {{{ p.text }}}}</li>
+                }
+              </ul>
+              @if (job.total > collapsedBullets) {
+                <button
+                  type="button"
+                  class="more"
+                  [attr.aria-expanded]="job.open"
+                  [attr.aria-controls]="'logros-' + job.index"
+                  (click)="toggleJob(job.index)"
+                >
+                  {{ job.open ? c.experience.less : c.experience.more(job.total) }}
+                </button>
               }
-            </ul>
+            </div>
           </article>
         }
       </div>
@@ -129,10 +146,10 @@
             </button>
           }
         </div>
-        <span class="label" aria-live="polite">{{ c.skills.count(skills().length) }}</span>
+        <span class="label" aria-live="polite">{{ c.skills.count(provenSkills().length + otherSkills().length) }}</span>
       </div>
       <ul class="skills">
-        @for (s of skills(); track s.name) {
+        @for (s of provenSkills(); track s.name) {
           <li class="skill">
             <div class="skill-name">
               <h3>{{ s.name }}</h3>
@@ -142,13 +159,14 @@
               @if (s.where) {
                 <span class="where">{{ s.where }}</span>
               }
-              @if (s.evidence) {
-                <p>{{ s.evidence }}</p>
-              }
+              <p>{{ s.evidence }}</p>
             </div>
           </li>
         }
       </ul>
+      @if (otherSkills().length) {
+        <p class="also"><span class="label">{{ c.skills.alsoTitle }}</span> {{ otherSkills().map(s => s.name).join(', ') }}</p>
+      }
       <div class="extras">
         <div>
           <h3>{{ c.skills.softTitle }}</h3>
@@ -210,6 +228,10 @@
         <div class="cell">
           <span class="label">{{ c.contact.linkedinLabel }}</span>
           <a class="value" [href]="linkedin" target="_blank" rel="noopener noreferrer">ccarlos-aguilar</a>
+        </div>
+        <div class="cell">
+          <span class="label">CV</span>
+          <a class="value" href="cv-carlos-aguilar.pdf" download="CV-Carlos-Aguilar.pdf">{{ c.hero.cv }}</a>
         </div>
         <div class="cell">
           <span class="label">{{ c.contact.zoneLabel }}</span>

@@ -42,13 +42,13 @@ describe('App', () => {
     const { el } = await render(['es']);
     const jobs = el.querySelectorAll('#experiencia .job');
     expect(jobs).toHaveLength(CONTENT.es.experience.jobs.length);
-    expect(jobs[0].querySelectorAll('li')).toHaveLength(CONTENT.es.experience.jobs[0].bullets.length);
+    expect(jobs[2].querySelectorAll('li')).toHaveLength(CONTENT.es.experience.jobs[2].bullets.length);
   });
 
   it('the area filter narrows the skills', async () => {
     const { fixture, el } = await render(['es']);
     const all = el.querySelectorAll('#habilidades .skill').length;
-    expect(all).toBe(CONTENT.es.skills.items.length);
+    expect(all).toBe(CONTENT.es.skills.items.filter((s) => s.where || s.evidence).length);
     el.querySelector<HTMLButtonElement>('[data-area="frontend"]')!.click();
     await fixture.whenStable();
     const frontend = el.querySelectorAll('#habilidades .skill');
@@ -68,5 +68,38 @@ describe('App photo', () => {
     el.querySelector<HTMLButtonElement>('#lang-toggle')!.click();
     await fixture.whenStable();
     expect(img?.alt).toBe(CONTENT.en.hero.photoAlt);
+  });
+});
+
+describe('App recruiter details', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('offers the CV as a download', async () => {
+    const { el } = await render(['es-PE']);
+    const cv = el.querySelector<HTMLAnchorElement>('.hero a[download]');
+    expect(cv?.getAttribute('href')).toBe('cv-carlos-aguilar.pdf');
+  });
+
+  it('shows the first four achievements and the rest on demand', async () => {
+    const { fixture, el } = await render(['es-PE']);
+    const first = () => el.querySelectorAll('#experiencia .job')[0].querySelectorAll('li');
+    expect(first()).toHaveLength(4);
+    el.querySelector<HTMLButtonElement>('#experiencia .more')!.click();
+    await fixture.whenStable();
+    expect(first()).toHaveLength(CONTENT.es.experience.jobs[0].bullets.length);
+  });
+
+  it('lists skills without evidence as tags, not as rows', async () => {
+    const { el } = await render(['es-PE']);
+    const rows = el.querySelectorAll('#habilidades .skill');
+    const bare = CONTENT.es.skills.items.filter((s) => !s.where && !s.evidence);
+    expect(rows).toHaveLength(CONTENT.es.skills.items.length - bare.length);
+    expect(el.querySelector('#habilidades .also')?.textContent).toContain(bare[0].name);
+  });
+
+  it('has a skip link to the main content', async () => {
+    const { el } = await render(['es-PE']);
+    expect(el.querySelector('a.skip')?.getAttribute('href')).toBe('#contenido');
+    expect(el.querySelector('main#contenido')).not.toBeNull();
   });
 });
