@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 
 import { highlight } from './highlight';
-import { Area, EMAIL, LINKEDIN } from './i18n/content';
+import { Area, EMAIL, LINKEDIN, STACK } from './i18n/content';
 import { LanguageService } from './i18n/language';
 import { canAnimate } from './motion/count';
 import type { Motion } from './motion/motion';
@@ -33,6 +33,14 @@ export class App {
   protected readonly linkedin = LINKEDIN;
   protected readonly areas = AREAS;
   protected readonly collapsedBullets = COLLAPSED_BULLETS;
+  protected readonly stack = STACK;
+
+  /** The role line under the headline; it rotates only when motion is on. */
+  protected readonly roleIndex = signal(0);
+  protected readonly role = computed(() => {
+    const roles = this.t().hero.roles;
+    return roles[this.roleIndex() % roles.length];
+  });
 
   /** Section in view, for the nav. */
   protected readonly active = signal<string | null>(null);
@@ -67,6 +75,8 @@ export class App {
     });
     afterNextRender(() => {
       if (canAnimate(window)) {
+        const timer = setInterval(() => this.roleIndex.update((i) => i + 1), 2800);
+        destroyRef.onDestroy(() => clearInterval(timer));
         import('./motion/motion')
           .then(({ startMotion }) => startMotion(this.host))
           .then((motion) => {

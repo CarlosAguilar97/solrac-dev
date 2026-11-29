@@ -1,10 +1,11 @@
 @let c = t();
 
 <a class="skip" href="#contenido">{{ c.nav.skip }}</a>
+<div class="cursor" aria-hidden="true"></div>
 
 <header class="nav">
-  <div class="wrap">
-    <a class="wordmark" href="#inicio">Carlos Aguilar</a>
+  <div class="nav-pill">
+    <a class="wordmark" href="#inicio"><span class="mono-mark" aria-hidden="true">CA</span><span>Carlos Aguilar</span></a>
     <nav [attr.aria-label]="c.nav.project">
       <ul>
         <li><a href="#conecta-t" [attr.aria-current]="active() === 'conecta-t' ? 'true' : null">{{ c.nav.project }}</a></li>
@@ -23,17 +24,25 @@
     >
       {{ c.nav.switchTo }}
     </button>
+    <div class="progress" aria-hidden="true"></div>
   </div>
-  <div class="progress" aria-hidden="true"></div>
 </header>
 
 <main id="contenido" tabindex="-1">
   <section class="hero" id="inicio">
-    <div class="wrap">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="aura" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
       <div class="hero-text">
-        <p class="available">{{ c.hero.available }}</p>
-        <div class="rule" aria-hidden="true"></div>
+        <p class="available"><span class="pulse" aria-hidden="true"></span>{{ c.hero.available }}</p>
         <h1>{{ c.hero.title }}</h1>
+        <p class="role-line">
+          <span class="prompt" aria-hidden="true">&gt;</span>
+          @for (r of [role()]; track roleIndex()) {
+            <span class="role">{{ r }}</span>
+          }
+          <span class="caret" aria-hidden="true"></span>
+        </p>
         <p class="lead">{{ c.hero.lead }}</p>
         <div class="actions">
           <a class="btn btn--primary" href="#contacto">{{ c.hero.primary }}</a>
@@ -42,9 +51,30 @@
         </div>
       </div>
       <figure class="portrait">
-        <img src="carlos.jpg" [alt]="c.hero.photoAlt" width="800" height="1000" />
+        <div class="frame">
+          <img src="carlos.jpg" [alt]="c.hero.photoAlt" width="800" height="1000" />
+          <span class="scan" aria-hidden="true"></span>
+          <span class="corner corner--tl" aria-hidden="true"></span>
+          <span class="corner corner--tr" aria-hidden="true"></span>
+          <span class="corner corner--bl" aria-hidden="true"></span>
+          <span class="corner corner--br" aria-hidden="true"></span>
+        </div>
         <figcaption class="label">{{ c.hero.photoCaption }}</figcaption>
       </figure>
+    </div>
+    <div class="ticker" aria-label="Stack">
+      <div class="ticker-track">
+        <ul>
+          @for (s of stack; track s) {
+            <li>{{ s }}</li>
+          }
+        </ul>
+        <ul aria-hidden="true">
+          @for (s of stack; track s) {
+            <li>{{ s }}</li>
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -57,30 +87,31 @@
     </div>
   </section>
 
-  <section class="sheet band" id="conecta-t">
+  <section class="sheet" id="conecta-t">
     <div class="wrap">
       <div class="head">
+        <span class="idx num" aria-hidden="true">01</span>
         <h2>{{ c.project.title }}</h2>
         <p>{{ c.project.lead }}</p>
       </div>
       <div class="drawing" role="img" [attr.aria-label]="c.project.drawingAlt">
         <span class="drawing-no num">{{ c.project.drawingLabel }}</span>
         <div class="flow">
-          <div class="node"><strong>{{ c.project.front.title }}</strong><span>{{ c.project.front.text }}</span></div>
+          <div class="node glow-card"><strong>{{ c.project.front.title }}</strong><span>{{ c.project.front.text }}</span></div>
           <div class="wire" aria-hidden="true"><i class="packet"></i></div>
-          <div class="node"><strong>{{ c.project.api.title }}</strong><span>{{ c.project.api.text }}</span></div>
+          <div class="node glow-card"><strong>{{ c.project.api.title }}</strong><span>{{ c.project.api.text }}</span></div>
           <div class="wire" aria-hidden="true"><i class="packet"></i></div>
           <div class="split">
-            <div class="node"><strong>{{ c.project.commands.title }}</strong><span>{{ c.project.commands.text }}</span></div>
-            <div class="node"><strong>{{ c.project.queries.title }}</strong><span>{{ c.project.queries.text }}</span></div>
+            <div class="node glow-card"><strong>{{ c.project.commands.title }}</strong><span>{{ c.project.commands.text }}</span></div>
+            <div class="node glow-card"><strong>{{ c.project.queries.title }}</strong><span>{{ c.project.queries.text }}</span></div>
           </div>
           <div class="wire" aria-hidden="true"><i class="packet"></i></div>
-          <div class="node node--end"><strong class="num">{{ c.project.end.title }}</strong><span>{{ c.project.end.text }}</span></div>
+          <div class="node node--end glow-card"><strong class="num">{{ c.project.end.title }}</strong><span>{{ c.project.end.text }}</span></div>
         </div>
       </div>
       <div class="measures">
         @for (m of c.project.measures; track m.value) {
-          <div class="measure"><span class="num">{{ m.value }}</span><p>{{ m.text }}</p></div>
+          <div class="measure glow-card"><span class="num">{{ m.value }}</span><p>{{ m.text }}</p></div>
         }
       </div>
     </div>
@@ -89,17 +120,17 @@
   <section class="sheet" id="experiencia">
     <div class="wrap">
       <div class="head">
+        <span class="idx num" aria-hidden="true">02</span>
         <h2>{{ c.experience.title }}</h2>
         <p>{{ c.experience.lead }}</p>
       </div>
-      <div class="register">
-        <div class="register-head" aria-hidden="true">
-          <span>{{ c.experience.colYears }}</span><span>{{ c.experience.colRole }}</span><span>{{ c.experience.colWork }}</span>
-        </div>
+      <div class="timeline">
+        <div class="timeline-line" aria-hidden="true"><div class="timeline-fill"></div></div>
         @for (job of jobs(); track job.index) {
-          <article class="job">
-            <span class="years num">{{ job.years }}</span>
-            <div class="job-role">
+          <article class="job glow-card">
+            <span class="node-dot" aria-hidden="true"></span>
+            <div class="job-head">
+              <span class="years num">{{ job.years }}</span>
               <h3>{{ job.role }}</h3>
               <p class="where">{{ job.where }}</p>
             </div>
@@ -127,9 +158,10 @@
     </div>
   </section>
 
-  <section class="sheet band" id="habilidades">
+  <section class="sheet" id="habilidades">
     <div class="wrap">
       <div class="head">
+        <span class="idx num" aria-hidden="true">03</span>
         <h2>{{ c.skills.title }}</h2>
         <p>{{ c.skills.lead }}</p>
       </div>
@@ -151,14 +183,14 @@
       </div>
       <ul class="skills">
         @for (s of provenSkills(); track s.name) {
-          <li class="skill">
+          <li class="skill glow-card">
             <div class="skill-name">
+              <span class="chip">{{ c.skills.areas[s.area] }}</span>
               <h3>{{ s.name }}</h3>
-              <span class="label">{{ c.skills.areas[s.area] }}</span>
             </div>
             <div class="skill-proof">
               @if (s.where) {
-                <span class="where">{{ s.where }}</span>
+                <span class="where num">{{ s.where }}</span>
               }
               <p>{{ s.evidence }}</p>
             </div>
@@ -192,32 +224,37 @@
   <section class="sheet" id="formacion">
     <div class="wrap formation">
       <div>
-        <h2>{{ c.education.title }}</h2>
+        <div class="head head--solo">
+          <span class="idx num" aria-hidden="true">04</span>
+          <h2>{{ c.education.title }}</h2>
+        </div>
         <ul>
           @for (item of c.education.items; track item.text) {
             <li><span class="num">{{ item.year }}</span><span>{{ item.text }}</span></li>
           }
         </ul>
       </div>
-      <div class="aside">
+      <div class="aside glow-card">
         <span class="label">{{ c.education.languagesTitle }}</span>
         <p>{{ c.education.languages }}</p>
       </div>
     </div>
   </section>
 
-  <section class="sheet band" id="contacto">
+  <section class="sheet contact" id="contacto">
+    <div class="aura aura--low" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="head">
+      <div class="head head--center">
+        <span class="idx num" aria-hidden="true">05</span>
         <h2>{{ c.contact.title }}</h2>
         <p>{{ c.contact.lead }}</p>
       </div>
       <div class="title-block">
-        <div class="cell cell--wide">
+        <div class="cell cell--wide glow-card">
           <span class="label">{{ c.contact.emailLabel }}</span>
           <div class="copy-row">
             <span class="value" #emailText>{{ email }}</span>
-            <button class="btn btn--small" type="button" (click)="copyEmail(emailText)">{{ c.contact.copy }}</button>
+            <button class="btn btn--small btn--primary" type="button" (click)="copyEmail(emailText)">{{ c.contact.copy }}</button>
           </div>
           <span class="copy-status" role="status">
             @switch (copyStatus()) {
@@ -226,15 +263,15 @@
             }
           </span>
         </div>
-        <div class="cell">
+        <div class="cell glow-card">
           <span class="label">{{ c.contact.linkedinLabel }}</span>
           <a class="value" [href]="linkedin" target="_blank" rel="noopener noreferrer">ccarlos-aguilar</a>
         </div>
-        <div class="cell">
+        <div class="cell glow-card">
           <span class="label">CV</span>
           <a class="value" href="cv-carlos-aguilar.pdf" download="CV-Carlos-Aguilar.pdf">{{ c.hero.cv }}</a>
         </div>
-        <div class="cell">
+        <div class="cell glow-card">
           <span class="label">{{ c.contact.zoneLabel }}</span>
           <span class="value">{{ c.contact.zone }}, <span class="num">UTC−5</span></span>
         </div>

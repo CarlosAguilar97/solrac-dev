@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { App } from './app';
-import { CONTENT } from './i18n/content';
+import { CONTENT, STACK } from './i18n/content';
 
 async function render(languages: string[]) {
   vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
@@ -101,5 +101,25 @@ describe('App recruiter details', () => {
     const { el } = await render(['es-PE']);
     expect(el.querySelector('a.skip')?.getAttribute('href')).toBe('#contenido');
     expect(el.querySelector('main#contenido')).not.toBeNull();
+  });
+});
+
+describe('App futurist hero', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('shows the first role under the headline, translated', async () => {
+    const { fixture, el } = await render(['es-PE']);
+    expect(el.querySelector('.hero .role')?.textContent).toContain(CONTENT.es.hero.roles[0]);
+    el.querySelector<HTMLButtonElement>('#lang-toggle')!.click();
+    await fixture.whenStable();
+    expect(el.querySelector('.hero .role')?.textContent).toContain(CONTENT.en.hero.roles[0]);
+  });
+
+  it('runs the stack ticker once for readers and once more hidden for the loop', async () => {
+    const { el } = await render(['es-PE']);
+    const lists = el.querySelectorAll('.ticker ul');
+    expect(lists).toHaveLength(2);
+    expect(lists[0].textContent).toContain(STACK[0]);
+    expect(lists[1].getAttribute('aria-hidden')).toBe('true');
   });
 });

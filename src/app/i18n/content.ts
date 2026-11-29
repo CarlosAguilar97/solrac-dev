@@ -22,7 +22,7 @@ export interface Job {
 export interface Content {
   meta: { title: string; description: string };
   nav: { project: string; experience: string; skills: string; contact: string; switchTo: string; switchLabel: string; skip: string };
-  hero: { title: string; lead: string; primary: string; secondary: string; figLabel: string; figEnd: string; photoAlt: string; photoCaption: string; available: string; cv: string };
+  hero: { title: string; lead: string; primary: string; secondary: string; figLabel: string; figEnd: string; photoAlt: string; photoCaption: string; available: string; cv: string; roles: string[] };
   project: {
     title: string;
     lead: string;
@@ -69,6 +69,12 @@ export interface Content {
   footer: { sheet: string };
 }
 
+/** The stack ticker: the same words in both languages, all from the CV. */
+export const STACK: readonly string[] = [
+  '.NET 8', 'C#', 'Angular 18', 'TypeScript', 'RxJS', 'CQRS', 'Clean Architecture', 'Java', 'Quarkus',
+  'SQL Server', 'PostgreSQL', 'Docker', 'Jenkins', 'SonarQube', 'Figma',
+];
+
 const CMAC_ES = 'CMAC Tacna, 2024 a hoy';
 const CMAC_EN = 'CMAC Tacna, 2024 to present';
 
@@ -89,6 +95,7 @@ const es: Content = {
   },
   hero: {
     title: 'Software .NET y Angular que aguanta escala',
+    roles: ['Full Stack Software Engineer', 'Arquitectura de microservicios', 'Especialista en .NET 8 y Angular', 'Notificaciones a 500k usuarios'],
     lead: 'Más de 2 años creando sistemas con .NET 8 y Angular.',
     primary: 'Escríbeme',
     secondary: 'Perfil en LinkedIn',
@@ -216,7 +223,7 @@ const es: Content = {
     languages: 'Español nativo, inglés intermedio',
   },
   contact: {
-    title: 'Hablemos',
+    title: '¿Construimos algo?',
     lead: 'Disponible para trabajo remoto, en español o inglés.',
     emailLabel: 'Correo',
     copy: 'Copiar',
@@ -226,7 +233,7 @@ const es: Content = {
     zoneLabel: 'Zona horaria',
     zone: 'Tacna, Perú',
   },
-  footer: { sheet: 'Hoja 1 de 1, rev. 2026' },
+  footer: { sheet: 'Hecho con Angular y GSAP, 2026' },
 };
 
 const en: Content = {
@@ -246,6 +253,7 @@ const en: Content = {
   },
   hero: {
     title: '.NET and Angular software built to scale',
+    roles: ['Full Stack Software Engineer', 'Microservices architecture', '.NET 8 and Angular specialist', 'Notifications to 500k users'],
     lead: 'Over 2 years building systems with .NET 8 and Angular.',
     primary: 'Get in touch',
     secondary: 'LinkedIn profile',
@@ -373,7 +381,7 @@ const en: Content = {
     languages: 'Spanish (native), English (intermediate)',
   },
   contact: {
-    title: 'Let’s talk',
+    title: 'Let’s build something',
     lead: 'Available for remote work, in English or Spanish.',
     emailLabel: 'Email',
     copy: 'Copy',
@@ -383,7 +391,7 @@ const en: Content = {
     zoneLabel: 'Time zone',
     zone: 'Tacna, Peru',
   },
-  footer: { sheet: 'Sheet 1 of 1, rev. 2026' },
+  footer: { sheet: 'Built with Angular and GSAP, 2026' },
 };
 
 export const CONTENT: Record<Lang, Content> = { es, en };
