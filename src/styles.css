@@ -1,6 +1,7 @@
 /* Hallmark · v2.0.0 · theme: blueprint (dealt 2/3, seed portafolio-personal-full-stack-ac33·1f0ed067·2026-11-29·r0) · blueprint: greenline (the user's favourite colour) · genre: modern-minimal · shape: drawing set (hero, project sheet, experience register, skills register, education, title block) · signature: 500 000 on a dimension string · deal: scripted */
 /* critique: a portfolio read like one sheet of a drawing set; every figure is the CV's own; skills carry where and what for, never a percentage bar */
 /* single-theme by choice: the cyanotype sheet is the identity, colours set explicitly */
+/* waive: one-reveal rule, by request ("usa gsap... quiero sorprender a los reclutadores"); one motion language: lines are drafted, then content lands, expo.out */
 
 /* Layout: one capped sheet, a 12-column grid, keylines instead of cards, grid paper only under the system drawing. */
 :root {
@@ -121,10 +122,15 @@ main:focus { outline: none; }
 .dim::before { left: 0; }
 .dim::after { right: 0; }
 .dim-ends { display: flex; justify-content: space-between; font-size: var(--text-sm); color: var(--color-muted); }
-@media (prefers-reduced-motion: no-preference) {
-  .figure-strip .dim { animation: draw var(--dur-long) var(--ease-out) both; }
-}
-@keyframes draw { from { transform: scaleX(0.04); } to { transform: scaleX(1); } }
+/* motion (GSAP, src/app/motion): the sheet is drafted as it is read. Everything is visible
+   by default; index.html adds .motion only when the visitor has not asked for reduced motion,
+   and the intro hides itself under it until GSAP takes over (or 4 s pass). */
+.motion .nav, .motion .hero-text > *, .motion .hero .portrait { visibility: hidden; }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: var(--rule-heavy); background: var(--color-ink); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+.ghosting { position: relative; color: transparent; }
+.ghost { position: absolute; inset: 0; color: var(--color-ink); pointer-events: none; }
+.packet { position: absolute; left: 0; top: -2px; width: 5px; height: 5px; background: var(--color-ink); opacity: 0; pointer-events: none; }
+.hero .actions .btn, #contacto .btn { will-change: transform; }
 
 /* sections */
 .sheet { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule-2); }
@@ -235,6 +241,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--space-m
   .portrait { grid-column: 1 / -1; max-width: 320px; order: -1; }
   .flow { grid-template-columns: minmax(0, 1fr); }
   .wire { width: var(--rule-hair); height: 28px; justify-self: center; }
+  .packet { left: -2px; top: 0; }
   .wire::after { right: -4px; top: auto; bottom: 0; border: 4.5px solid transparent; border-top: 7px solid var(--color-rule); border-bottom: 0; }
   .measures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .measure:nth-child(3) { border-left: 0; }

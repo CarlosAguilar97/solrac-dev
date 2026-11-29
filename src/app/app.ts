@@ -6,12 +6,15 @@ import {
   DestroyRef,
   ElementRef,
   inject,
+  Injector,
   signal,
 } from '@angular/core';
 
 import { highlight } from './highlight';
 import { Area, EMAIL, LINKEDIN } from './i18n/content';
 import { LanguageService } from './i18n/language';
+import { canAnimate } from './motion/count';
+import type { Motion } from './motion/motion';
 import { AREAS, filterSkills } from './skills';
 
 const COLLAPSED_BULLETS = 4;
@@ -50,10 +53,28 @@ export class App {
   protected readonly otherSkills = computed(() => this.inArea().filter((s) => !s.where && !s.evidence));
   protected readonly copyStatus = signal<'idle' | 'copied' | 'selected'>('idle');
 
+  private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+  private readonly injector = inject(Injector);
+  /** GSAP layer, loaded on its own chunk after first paint; null in tests and for reduced motion. */
+  private motion: Motion | null = null;
+
   constructor() {
-    const host = inject(ElementRef<HTMLElement>);
     const destroyRef = inject(DestroyRef);
+    let destroyed = false;
+    destroyRef.onDestroy(() => {
+      destroyed = true;
+      this.motion?.destroy();
+    });
     afterNextRender(() => {
+      if (canAnimate(window)) {
+        import('./motion/motion')
+          .then(({ startMotion }) => startMotion(this.host))
+          .then((motion) => {
+            if (destroyed) motion.destroy();
+            else this.motion = motion;
+          })
+          .catch(() => document.documentElement.classList.remove('motion'));
+      }
       if (typeof IntersectionObserver === 'undefined') return;
       const observer = new IntersectionObserver(
         (entries) => {
@@ -64,14 +85,36 @@ export class App {
         { rootMargin: '-45% 0px -50% 0px' },
       );
       for (const id of SECTIONS) {
-        const section = (host.nativeElement as HTMLElement).querySelector(`#${id}`);
+        const section = this.host.querySelector(`#${id}`);
         if (section) observer.observe(section);
       }
       destroyRef.onDestroy(() => observer.disconnect());
     });
   }
 
+  private afterRender(done: () => void): void {
+    afterNextRender(done, { injector: this.injector });
+  }
+
+  protected toggleLanguage(): void {
+    this.motion?.settle();
+    this.language.toggle();
+    this.afterRender(() => this.motion?.refresh());
+  }
+
+  protected selectArea(area: Area): void {
+    if (!this.motion || area === this.area()) {
+      this.area.set(area);
+      return;
+    }
+    this.motion.swapSkills(() => this.area.set(area), (done) => this.afterRender(done));
+  }
+
   protected toggleJob(index: number): void {
+    const opening = !this.expanded().has(index);
+    this.afterRender(() =>
+      this.motion?.revealBullets(opening ? this.host.querySelector(`#logros-${index}`) : null, COLLAPSED_BULLETS),
+    );
     this.expanded.update((open) => {
       const next = new Set(open);
       if (next.has(index)) next.delete(index);

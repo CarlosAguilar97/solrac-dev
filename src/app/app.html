@@ -19,11 +19,12 @@
       type="button"
       [attr.aria-label]="c.nav.switchLabel"
       [attr.lang]="language.lang() === 'es' ? 'en' : 'es'"
-      (click)="language.toggle()"
+      (click)="toggleLanguage()"
     >
       {{ c.nav.switchTo }}
     </button>
   </div>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 
 <main id="contenido" tabindex="-1">
@@ -66,14 +67,14 @@
         <span class="drawing-no num">{{ c.project.drawingLabel }}</span>
         <div class="flow">
           <div class="node"><strong>{{ c.project.front.title }}</strong><span>{{ c.project.front.text }}</span></div>
-          <div class="wire" aria-hidden="true"></div>
+          <div class="wire" aria-hidden="true"><i class="packet"></i></div>
           <div class="node"><strong>{{ c.project.api.title }}</strong><span>{{ c.project.api.text }}</span></div>
-          <div class="wire" aria-hidden="true"></div>
+          <div class="wire" aria-hidden="true"><i class="packet"></i></div>
           <div class="split">
             <div class="node"><strong>{{ c.project.commands.title }}</strong><span>{{ c.project.commands.text }}</span></div>
             <div class="node"><strong>{{ c.project.queries.title }}</strong><span>{{ c.project.queries.text }}</span></div>
           </div>
-          <div class="wire" aria-hidden="true"></div>
+          <div class="wire" aria-hidden="true"><i class="packet"></i></div>
           <div class="node node--end"><strong class="num">{{ c.project.end.title }}</strong><span>{{ c.project.end.text }}</span></div>
         </div>
       </div>
@@ -140,7 +141,7 @@
               class="seg-btn"
               [attr.data-area]="a"
               [attr.aria-pressed]="area() === a"
-              (click)="area.set(a)"
+              (click)="selectArea(a)"
             >
               {{ c.skills.areas[a] }}
             </button>
